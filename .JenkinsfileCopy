@@ -1,0 +1,57 @@
+pipeline {
+    // Define the main Jenkins pipeline.
+    agent {
+        docker {
+            image 'tu-usuario/mis-pruebas-playwright:latest'
+        }
+    }
+
+    stages {
+        // Donwload code from github repo before running any taks
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Check node version') {
+            steps {
+                sh 'node -v'
+                sh 'npm -v'
+                //sh 'cat package-lock.json | grep -A2 "@emnapi/core"'
+            }
+        }
+        // Install the project dependencies and the required Playwright components.
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm ci'
+                sh 'npx playwright install --with-deps'
+            }
+        }
+
+        // Run the Playwright automated tests.
+        stage('Run Playwright Tests') {
+            steps {
+                sh 'npx playwright test'
+            }
+        }
+    }
+
+    post {
+        // Runs always, whether the tests pass or fail.
+        always {
+            publishHTML(target: [
+                allowMissing: false,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'playwright-report',
+                reportFiles: 'index.html',
+                reportName: 'Playwright HTML Report'
+            ])
+        }
+
+        // Display a message if any test fails.
+        failure {
+            echo 'Las pruebas de Playwright han fallado.'
+        }
+    }
+}

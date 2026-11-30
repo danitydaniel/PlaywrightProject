@@ -4,11 +4,13 @@ pipeline {
 
     tools {
         // Indica que se usará Node.js para ejecutar los comandos del pipeline.
-        nodejs 'node24-lts' //Nombre configurado en Jenkins
+        // Set the configuration to be used
+        nodejs 'node24-lts' //Nombre configurado en Jenkins //Name of the configuration previously set in jenkins
     }
 
     stages {
         // Descarga el código del repositorio antes de ejecutar cualquier tarea.
+        // Donwload code from github repo before running any taks
         stage('Checkout') {
             steps {
                 checkout scm
