@@ -7,16 +7,16 @@ let email: string = "";
 let pwd: string = "";
 
 test.beforeEach(async ({ page }) => {
-  await page.route('**/*doubleclick.net/**', route => route.abort());
-  await page.route('**/*googlesyndication.com/**', route => route.abort());
-  await page.route('**/*googleads*/**', route => route.abort());
+  await page.route("**/*doubleclick.net/**", (route) => route.abort());
+  await page.route("**/*googlesyndication.com/**", (route) => route.abort());
+  await page.route("**/*googleads*/**", (route) => route.abort());
 });
 
 test.describe("User can login", () => {
-
+  //test
   //To be moved to a function: Creates random names *
   test("Endpoint can create a new user", async ({ request }) => {
-    await test.step('Given I set the user data', async () => {
+    await test.step("Given I set the user data", async () => {
       const birthDate = faker.date.birthdate({ min: 18, max: 65, mode: "age" });
 
       const userData = {
@@ -67,7 +67,9 @@ test.describe("User can login", () => {
       console.log(await resp.json());
       console.log(userData);
 
-      const responseCheck = await request.get(`https://automationexercise.com/api/getUserDetailByEmail?email=${userData.email}`);
+      const responseCheck = await request.get(
+        `https://automationexercise.com/api/getUserDetailByEmail?email=${userData.email}`,
+      );
       const respCheckJsonBody = await responseCheck.json();
       email = respCheckJsonBody.user.email;
       pwd = userData.password;
@@ -76,45 +78,41 @@ test.describe("User can login", () => {
       console.log(respCheckJsonBody);
       console.log(email);
       console.log(pwd);
-
-    })
-    await test.step('', async () => {
-    })
+    });
+    await test.step("", async () => {});
   });
 
   test("User can login  with created credentials", async ({ page }) => {
-    
     const home: homePage = new homePage(page);
 
-    await test.step('When I go to page', async () => {
+    await test.step("When I go to page", async () => {
       await page.goto(home.url);
-    })
+    });
 
-
-    await test.step('When I click Login link', async () => {
+    await test.step("When I click Login link", async () => {
       // Click the get started link.
       await home.loginLink.click();
-    })
+    });
 
-    await test.step('Then I expect page to have title', async () => {
+    await test.step("Then I expect page to have title", async () => {
       // Expects page to have a heading with the name of Installation.
       await expect(page).toHaveTitle("Automation Exercise - Signup / Login");
-    })
+    });
 
-    await test.step('Then I expect to see user and password textbox', async () => {
+    await test.step("Then I expect to see user and password textbox", async () => {
       await expect(home.emailTB).toBeVisible;
       await expect(home.pwdTb).toBeVisible;
-    })
+    });
 
-    await test.step('When I enter credential and click Login button', async () => {
+    await test.step("When I enter credential and click Login button", async () => {
       await home.emailTB.fill(email);
       await home.pwdTb.fill(pwd);
       await home.loginBt.click();
-    })
+    });
 
-    await test.step('Then I expect to see Logout link', async () => {
+    await test.step("Then I expect to see Logout link", async () => {
       await expect(home.logoutLink).toBeVisible();
-    })
+    });
 
     await page.close();
   });
