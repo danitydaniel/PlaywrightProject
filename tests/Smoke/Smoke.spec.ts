@@ -14,6 +14,7 @@ test.beforeEach(async ({ page }) => {
 
 test.describe("User can login", () => {
 
+  //To be moved to a function
   test("Endpoint can create a new user", async ({ request }) => {
     await test.step('Given I set the user data', async () => {
       const birthDate = faker.date.birthdate({ min: 18, max: 65, mode: "age" });
